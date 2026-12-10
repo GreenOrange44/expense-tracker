@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The manifest is how the OS learns about your app WITHOUT running it:
+     which components exist, which one the launcher opens, which permissions you want.
+     Phase 2 added the SMS receiver and its permissions. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- "Dangerous" permissions: declaring them isn't enough, the user must also
+         grant them at runtime (the prompt on the list screen). -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+
+    <application
+        android:name=".ExpenseTrackerApp"
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ExpenseTracker">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <!-- "Show me in the launcher, and open me when the icon is tapped." -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- The OS starts our process and calls SmsReceiver.onReceive when an SMS arrives.
+             android:permission="BROADCAST_SMS" means only the system (which holds that
+             permission) can send us this broadcast, so another app can't fake an SMS. -->
+        <receiver
+            android:name=".ingestion.SmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

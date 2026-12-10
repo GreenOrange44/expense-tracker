@@ -1,0 +1,6 @@
+.DS_Store
+# Real bank SMS: personal data. Test fixtures use anonymised copies instead.
+sms-sample.txt
+
+# Test-run evidence (screenshots, logs): large, kept locally only.
+docs/testing/runs/

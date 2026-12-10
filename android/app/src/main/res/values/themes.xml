@@ -1,0 +1,4 @@
+<resources>
+    <!-- Only used for the split second before Compose draws. Compose's MaterialTheme does the real theming. -->
+    <style name="Theme.ExpenseTracker" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
